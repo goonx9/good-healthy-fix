@@ -1,9 +1,6 @@
 # Good Healthy Fix
 
-A static recipe blog with three recipes and a homepage. Open `index.html` to preview. The site needs no framework, package installation, or build step. Recipe photos load from Wikimedia Commons and have attribution on the recipe pages.
+A static recipe index built from the Healthy Fix Pinterest archive. Each published post has a stable URL. The written recipes include a printable card. Archive clips link to the source and use Pinterest’s supported widget.
 
-## GitHub Pages
-
-The intended project repository is `goonx9/good-healthy-fix`. Push these files to the default branch. In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, and save. The expected project URL is https://goonx9.github.io/good-healthy-fix/.
-
-If the owner, repository name, or domain changes, update the canonical and Open Graph URLs, the Pinterest Save URLs and `sitemap.xml` before publishing. Use the individual recipe URL as the destination for a matching Pinterest pin.
+GitHub Pages serves the HTML, CSS and search script from the root of the main branch. The three launch recipe URLs remain available. Photo sources and licenses are shown alongside illustrative images. The maintained archive and generator live in the repository root.
+ To regenerate into publish/, run node build.cjs . from the repository root.
