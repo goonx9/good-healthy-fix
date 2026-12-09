@@ -45,7 +45,7 @@ const header = '<a class="skip" href="#main">Skip to content</a><header class="m
 const footer = '<footer class="site-footer"><div class="shell"><a class="wordmark" href="./">Good <i>Healthy</i> Fix<span>.</span></a><a href="'+pinterest+'">Follow on Pinterest ↗</a></div></footer>';
 function layout(title,description,relative,body,options={}) {
   const url=base+relative;
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'+escape(description)+'"><title>'+escape(title)+'</title><link rel="canonical" href="'+url+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+url+'"><meta property="og:type" content="'+(relative?'article':'website')+'">'+(options.image?'<meta property="og:image" content="'+escape(options.image)+'">':'')+'<link rel="stylesheet" href="style.css">'+(options.schema?'<script type="application/ld+json">'+JSON.stringify(options.schema).replace(/</g,'\\u003c')+'</script>':'')+(options.script?'<script defer src="'+options.script+'"></script>':'')+'</head><body>'+ header+body+footer+'</body></html>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'+escape(description)+'"><title>'+escape(title)+'</title><link rel="canonical" href="'+url+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+url+'"><meta property="og:type" content="'+(relative?'article':'website')+'">'+(options.image?'<meta property="og:image" content="'+escape(options.image)+'">':'')+'<link rel="stylesheet" href="editorial.css">'+(options.schema?'<script type="application/ld+json">'+JSON.stringify(options.schema).replace(/</g,'\\u003c')+'</script>':'')+(options.script?'<script defer src="'+options.script+'"></script>':'')+'</head><body>'+ header+body+footer+'</body></html>';
 }
 function recipeLink(r) { return r.slug+'.html'; }
 function cardAnchor(r) { return '<a href="'+recipeLink(r)+'">'+escape(r.title)+'</a>'; }
@@ -83,7 +83,7 @@ fs.mkdirSync(target,{recursive:true});
 const output = new Map(pages.map(r=>[recipeLink(r),makeArticle(r)]));
 output.set('index.html',home());
 output.set('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['',...pages.map(recipeLink)].map(url=>'<url><loc>'+base+url+'</loc></url>').join('\n')+'\n</urlset>\n');
-for(const name of ['style.css','recipe-search.js','README.md']) output.set(name,fs.readFileSync(path.join(dir,name),'utf8'));
+for(const name of ['editorial.css','recipe-search.js','README.md']) output.set(name,fs.readFileSync(path.join(dir,name),'utf8'));
 for (const [name, value] of output) {
   if(name.endsWith('.html')) {
     assert.equal((value.match(/<h1(?: |>)/g)||[]).length,1,name);
